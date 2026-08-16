@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | ToLet Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="brand">
+
+        <div class="brand-icon">T</div>
+
+        <div>
+            <strong>ToLet Finder</strong>
+            <small>Find. Move. Live.</small>
+        </div>
+
+    </a>
+
+</header>
+
+
+<main class="auth-page">
+
+    <div class="auth-card">
+
+        <h1>Create account</h1>
+
+        <p>
+            Join ToLet Finder and find your next place.
+        </p>
+
+
+        <form id="registerForm">
+
+            <div class="input-group">
+
+                <label>Full Name</label>
+
+                <input
+                    id="registerName"
+                    required>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    id="registerEmail"
+                    required>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Phone Number</label>
+
+                <input
+                    id="registerPhone"
+                    required>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Account Type</label>
+
+                <select id="registerRole">
+
+                    <option value="USER">
+                        Looking for property
+                    </option>
+
+                    <option value="OWNER">
+                        Property owner
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    required>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="submit-btn">
+
+                Create Account
+
+            </button>
+
+        </form>
+
+
+        <p class="auth-switch">
+
+            Already registered?
+
+            <a href="login.html">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+</main>
+
+
+<script src="auth.js"></script>
+
+</body>
+</html>

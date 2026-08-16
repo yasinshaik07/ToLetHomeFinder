@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToLet Finder | Find Your Perfect Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="brand">
+        <div class="brand-icon">T</div>
+        <div>
+            <strong>ToLet Finder</strong>
+            <small>Find. Move. Live.</small>
+        </div>
+    </a>
+
+    <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="#properties">Properties</a>
+        <a href="favorites.html">Favorites</a>
+    </nav>
+
+    <div class="nav-actions">
+
+        <a href="login.html"
+           id="loginNav"
+           class="nav-login">
+            Login
+        </a>
+
+        <button class="primary-btn"
+                onclick="window.location.href='add-property.html'">
+            + List Property
+        </button>
+
+    </div>
+
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <span class="hero-badge">
+            Trusted Rental Property Platform
+        </span>
+
+        <h1>
+            Find a place you'll
+            <span>love to live.</span>
+        </h1>
+
+        <p>
+            Discover verified houses, flats, rooms,
+            PGs and hostels near you.
+        </p>
+
+
+        <div class="search-panel">
+
+            <div class="search-field location-field">
+                <label>LOCATION</label>
+                <input
+                        id="location"
+                        type="text"
+                        placeholder="Enter city or area">
+            </div>
+
+
+            <div class="search-field">
+                <label>PROPERTY</label>
+
+                <select id="propertyType">
+                    <option value="">All Types</option>
+                    <option value="House">House</option>
+                    <option value="Flat">Flat</option>
+                    <option value="Room">Room</option>
+                    <option value="PG">PG</option>
+                    <option value="Hostel">Hostel</option>
+                </select>
+            </div>
+
+
+            <div class="search-field">
+                <label>PREFERRED FOR</label>
+
+                <select id="tenantType">
+                    <option value="">Anyone</option>
+                    <option value="Students">Students</option>
+                    <option value="Families">Families</option>
+                    <option value="Girls">Girls</option>
+                    <option value="Boys">Boys</option>
+                    <option value="Professionals">
+                        Professionals
+                    </option>
+                </select>
+            </div>
+
+
+            <div class="search-field">
+                <label>MAX RENT</label>
+
+                <input
+                        id="maxRent"
+                        type="number"
+                        placeholder="₹ 15,000">
+            </div>
+
+
+            <button
+                    class="search-btn"
+                    onclick="searchProperties()">
+
+                Search
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="category-section">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">EXPLORE</span>
+            <h2>Find by property type</h2>
+        </div>
+
+    </div>
+
+
+    <div class="category-grid">
+
+        <button class="category-card"
+                onclick="selectCategory('House')">
+
+            <div class="category-icon">🏠</div>
+
+            <div>
+                <h3>House</h3>
+                <p>Independent homes</p>
+            </div>
+
+        </button>
+
+
+        <button class="category-card"
+                onclick="selectCategory('Flat')">
+
+            <div class="category-icon">🏢</div>
+
+            <div>
+                <h3>Flats</h3>
+                <p>Modern apartments</p>
+            </div>
+
+        </button>
+
+
+        <button class="category-card"
+                onclick="selectCategory('Room')">
+
+            <div class="category-icon">🚪</div>
+
+            <div>
+                <h3>Rooms</h3>
+                <p>Private rental rooms</p>
+            </div>
+
+        </button>
+
+
+        <button class="category-card"
+                onclick="selectCategory('PG')">
+
+            <div class="category-icon">🛏️</div>
+
+            <div>
+                <h3>PG</h3>
+                <p>Affordable shared living</p>
+            </div>
+
+        </button>
+
+
+        <button class="category-card"
+                onclick="selectCategory('Hostel')">
+
+            <div class="category-icon">🏫</div>
+
+            <div>
+                <h3>Hostels</h3>
+                <p>Student accommodation</p>
+            </div>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<section id="properties"
+         class="properties-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                PROPERTIES
+            </span>
+
+            <h2>
+                Recommended for you
+            </h2>
+
+            <p>
+                Explore available rental properties
+                near you.
+            </p>
+
+        </div>
+
+
+        <button
+                class="outline-btn"
+                onclick="resetFilters()">
+
+            Clear Filters
+
+        </button>
+
+    </div>
+
+
+    <div
+            id="propertyContainer"
+            class="property-grid">
+    </div>
+
+
+    <div
+            id="loadingState"
+            class="loading-state">
+
+        Loading properties...
+
+    </div>
+
+
+    <div
+            id="emptyState"
+            class="empty-state">
+
+        <div>🏡</div>
+
+        <h3>No properties found</h3>
+
+        <p>
+            Try changing your location,
+            property type or rent.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="benefits-section">
+
+    <div class="section-heading center">
+
+        <span class="section-label">
+            WHY TOLET FINDER
+        </span>
+
+        <h2>
+            Renting made simple
+        </h2>
+
+    </div>
+
+
+    <div class="benefit-grid">
+
+        <div class="benefit-card">
+
+            <div class="benefit-icon">✓</div>
+
+            <h3>Quality Listings</h3>
+
+            <p>
+                Simple and clear property information
+                to help you choose better.
+            </p>
+
+        </div>
+
+
+        <div class="benefit-card">
+
+            <div class="benefit-icon">⚡</div>
+
+            <h3>Fast Search</h3>
+
+            <p>
+                Quickly filter properties by location,
+                rent and tenant preference.
+            </p>
+
+        </div>
+
+
+        <div class="benefit-card">
+
+            <div class="benefit-icon">☎</div>
+
+            <h3>Direct Contact</h3>
+
+            <p>
+                Contact owners directly using
+                phone or WhatsApp.
+            </p>
+
+        </div>
+
+
+        <div class="benefit-card">
+
+            <div class="benefit-icon">♡</div>
+
+            <h3>Save Favorites</h3>
+
+            <p>
+                Save properties and compare
+                them whenever you want.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <div>
+
+        <div class="footer-brand">
+            ToLet Finder
+        </div>
+
+        <p>
+            Find houses, rooms, flats,
+            PGs and hostels easily.
+        </p>
+
+    </div>
+
+    <div class="footer-copy">
+        © 2026 ToLet Finder
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

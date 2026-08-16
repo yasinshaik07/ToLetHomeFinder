@@ -1,0 +1,48 @@
+services:
+
+  mysql:
+
+    image: mysql:8.0
+
+    restart: unless-stopped
+
+    environment:
+      MYSQL_ROOT_PASSWORD: tolet123
+      MYSQL_DATABASE: tolet_homefinder
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+
+  app:
+
+    build: .
+
+    restart: unless-stopped
+
+    depends_on:
+      - mysql
+
+    environment:
+
+      DB_URL: jdbc:mysql://mysql:3306/tolet_homefinder
+
+      DB_USERNAME: root
+
+      DB_PASSWORD: tolet123
+
+    ports:
+
+      - "8080:8080"
+
+    volumes:
+
+      - ./uploads:/app/uploads
+
+
+volumes:
+
+  mysql_data:
