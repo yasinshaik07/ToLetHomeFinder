@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Property | ToLet Finder</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background:
+                radial-gradient(circle at 10% 10%, rgba(59,130,246,.10), transparent 28%),
+                radial-gradient(circle at 90% 20%, rgba(168,85,247,.12), transparent 30%),
+                radial-gradient(circle at 50% 100%, rgba(16,185,129,.10), transparent 35%),
+                #f7f8fc;
+        }
+
+        .page-shell {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 40px 18px 90px;
+        }
+
+        .top-banner {
+            position: relative;
+            overflow: hidden;
+            padding: 42px 38px;
+            border-radius: 28px;
+            color: white;
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5 0%,
+                    #7c3aed 45%,
+                    #db2777 100%
+                );
+            box-shadow: 0 30px 70px rgba(79,70,229,.24);
+            margin-bottom: 28px;
+        }
+
+        .top-banner::before,
+        .top-banner::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,.10);
+        }
+
+        .top-banner::before {
+            width: 250px;
+            height: 250px;
+            right: -80px;
+            top: -100px;
+        }
+
+        .top-banner::after {
+            width: 170px;
+            height: 170px;
+            right: 120px;
+            bottom: -110px;
+        }
+
+        .banner-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.15);
+            border: 1px solid rgba(255,255,255,.22);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            margin-bottom: 16px;
+        }
+
+        .top-banner h1 {
+            font-size: clamp(34px, 5vw, 56px);
+            line-height: 1.05;
+            margin-bottom: 12px;
+            max-width: 760px;
+        }
+
+        .top-banner p {
+            max-width: 720px;
+            color: rgba(255,255,255,.88);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .progress-strip {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 26px;
+        }
+
+        .progress-item {
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.16);
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .listing-form {
+            display: grid;
+            gap: 22px;
+        }
+
+        .form-section {
+            background: rgba(255,255,255,.96);
+            border: 1px solid rgba(91,77,247,.08);
+            border-radius: 24px;
+            box-shadow: 0 14px 40px rgba(31,35,65,.08);
+            overflow: hidden;
+        }
+
+        .section-head-premium {
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 1px solid #eceef5;
+        }
+
+        .section-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            flex: 0 0 auto;
+        }
+
+        .section-head-premium h2 {
+            font-size: 20px;
+            color: #17192e;
+            margin: 0;
+        }
+
+        .section-head-premium p {
+            color: #7b7f92;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .property-head {
+            background: linear-gradient(90deg, #eef2ff, #faf8ff);
+        }
+
+        .property-head .section-icon {
+            background: #e5e7ff;
+        }
+
+        .owner-head {
+            background: linear-gradient(90deg, #ecfeff, #f8ffff);
+        }
+
+        .owner-head .section-icon {
+            background: #cffafe;
+        }
+
+        .photos-head {
+            background: linear-gradient(90deg, #fff1f6, #fffafd);
+        }
+
+        .photos-head .section-icon {
+            background: #fce7f3;
+        }
+
+        .map-head {
+            background: linear-gradient(90deg, #ecfdf5, #f7fffb);
+        }
+
+        .map-head .section-icon {
+            background: #d1fae5;
+        }
+
+        .amenities-head {
+            background: linear-gradient(90deg, #fff7ed, #fffdf8);
+        }
+
+        .amenities-head .section-icon {
+            background: #ffedd5;
+        }
+
+        .description-head {
+            background: linear-gradient(90deg, #f8fafc, #ffffff);
+        }
+
+        .description-head .section-icon {
+            background: #e2e8f0;
+        }
+
+        .section-body {
+            padding: 26px;
+        }
+
+        .premium-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .premium-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .premium-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .premium-field label {
+            font-size: 13px;
+            font-weight: 800;
+            color: #36394f;
+        }
+
+        .premium-field input,
+        .premium-field select,
+        .premium-field textarea {
+            width: 100%;
+            border: 1px solid #dfe3ec;
+            border-radius: 14px;
+            background: #fbfcff;
+            padding: 13px 14px;
+            outline: none;
+            color: #22263a;
+            transition: .2s;
+        }
+
+        .premium-field input,
+        .premium-field select {
+            min-height: 50px;
+        }
+
+        .premium-field textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .premium-field input:focus,
+        .premium-field select:focus,
+        .premium-field textarea:focus {
+            border-color: #6366f1;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(99,102,241,.08);
+        }
+
+        .photo-tools {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .photo-tool {
+            min-height: 130px;
+            border: 2px dashed #c7c9f8;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #f7f7ff, #ffffff);
+            cursor: pointer;
+            transition: .22s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #4f46e5;
+            font-weight: 800;
+        }
+
+        .photo-tool:hover {
+            transform: translateY(-4px);
+            border-color: #6366f1;
+            box-shadow: 0 14px 30px rgba(79,70,229,.14);
+        }
+
+        .photo-tool span {
+            font-size: 32px;
+        }
+
+        .hidden-file-input {
+            display: none;
+        }
+
+        .selected-count {
+            margin-top: 14px;
+            color: #74788f;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .photo-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .preview-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 8px 24px rgba(31,35,65,.10);
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 145px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .remove-photo {
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            width: 32px;
+            height: 32px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(18,20,38,.84);
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .location-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .location-button {
+            border: 0;
+            border-radius: 13px;
+            min-height: 48px;
+            padding: 0 18px;
+            font-weight: 800;
+            color: white;
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 10px 24px rgba(16,185,129,.20);
+        }
+
+        .coordinate-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        #map {
+            width: 100%;
+            height: 430px;
+            border-radius: 18px;
+            margin-top: 15px;
+            border: 4px solid white;
+            box-shadow: 0 16px 40px rgba(31,35,65,.14);
+            overflow: hidden;
+        }
+
+        .amenity-grid-premium {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .amenity-card {
+            background: #fff;
+            border: 1px solid #e8e9f1;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-weight: 700;
+            color: #565a70;
+            transition: .2s;
+        }
+
+        .amenity-card:hover {
+            border-color: #f59e0b;
+            background: #fffaf2;
+        }
+
+        .amenity-card input {
+            accent-color: #7c3aed;
+        }
+
+        .publish-panel {
+            position: sticky;
+            bottom: 12px;
+            z-index: 20;
+            margin-top: 4px;
+        }
+
+        .publish-btn-premium {
+            width: 100%;
+            min-height: 62px;
+            border: 0;
+            border-radius: 18px;
+            color: white;
+            font-size: 17px;
+            font-weight: 900;
+            cursor: pointer;
+            background:
+                linear-gradient(
+                    90deg,
+                    #4f46e5,
+                    #7c3aed,
+                    #db2777
+                );
+            box-shadow: 0 18px 40px rgba(79,70,229,.28);
+            transition: .2s;
+        }
+
+        .publish-btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 22px 45px rgba(79,70,229,.34);
+        }
+
+        @media(max-width: 900px) {
+            .progress-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .premium-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .premium-field.full {
+                grid-column: auto;
+            }
+
+            .amenity-grid-premium {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .page-shell {
+                padding: 22px 12px 70px;
+            }
+
+            .top-banner {
+                padding: 28px 22px;
+                border-radius: 22px;
+            }
+
+            .progress-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .section-body {
+                padding: 18px;
+            }
+
+            .photo-tools {
+                grid-template-columns: 1fr;
+            }
+
+            .coordinate-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .amenity-grid-premium {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            #map {
+                height: 340px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="brand">
+        <div class="brand-logo">T</div>
+        <div class="brand-text">
+            <strong>ToLet Finder</strong>
+            <small>Property Listing</small>
+        </div>
+    </a>
+
+    <div class="nav-actions">
+        <a href="index.html" class="btn btn-light">Home</a>
+    </div>
+</header>
+
+<main class="page-shell">
+
+    <section class="top-banner">
+        <div class="banner-badge">✨ SMART PROPERTY LISTING</div>
+
+        <h1>List your property professionally.</h1>
+
+        <p>
+            Add complete property details, take photos directly from your phone,
+            choose gallery images, mark the exact location and publish your listing.
+        </p>
+
+        <div class="progress-strip">
+            <div class="progress-item">1. Property</div>
+            <div class="progress-item">2. Owner</div>
+            <div class="progress-item">3. Photos</div>
+            <div class="progress-item">4. Location</div>
+            <div class="progress-item">5. Publish</div>
+        </div>
+    </section>
+
+    <form id="postForm" class="listing-form">
+
+        <section class="form-section">
+            <div class="section-head-premium property-head">
+                <div class="section-icon">🏠</div>
+                <div>
+                    <h2>Property Information</h2>
+                    <p>Basic details about the rental property.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+                <div class="premium-grid">
+
+                    <div class="premium-field">
+                        <label>Property Title</label>
+                        <input id="title" placeholder="Example: Modern 2 BHK House" required>
+                    </div>
+
+                    <div class="premium-field">
+                        <label>Property Type</label>
+                        <select id="propertyType" required>
+                            <option value="">Select property type</option>
+                            <option>House</option>
+                            <option>Flat</option>
+                            <option>Room</option>
+                            <option>PG</option>
+                            <option>Hostel</option>
+                        </select>
+                    </div>
+
+                    <div class="premium-field">
+                        <label>Area / Location Name</label>
+                        <input id="locationName" placeholder="Kavali, Nellore..." required>
+                    </div>
+
+                    <div class="premium-field">
+                        <label>Monthly Rent</label>
+                        <input id="rent" type="number" min="0" placeholder="₹ 7000" required>
+                    </div>
+
+                    <div class="premium-field">
+                        <label>Security Deposit</label>
+                        <input id="deposit" type="number" min="0" placeholder="₹ 0">
+                    </div>
+
+                    <div class="premium-field">
+                        <label>Preferred For</label>
+                        <select id="tenantType">
+                            <option>Anyone</option>
+                            <option>Students</option>
+                            <option>Families</option>
+                            <option>Girls</option>
+                            <option>Boys</option>
+                            <option>Professionals</option>
+                        </select>
+                    </div>
+
+                    <div class="premium-field">
+                        <label>BHK / Sharing</label>
+                        <select id="sharingType">
+                            <option value="">Select</option>
+                            <option>1 BHK</option>
+                            <option>2 BHK</option>
+                            <option>3 BHK</option>
+                            <option>Single Sharing</option>
+                            <option>2 Sharing</option>
+                            <option>3 Sharing</option>
+                            <option>4 Sharing</option>
+                        </select>
+                    </div>
+
+                    <div class="premium-field">
+                        <label>Furnishing</label>
+                        <select id="furnishing">
+                            <option>Unfurnished</option>
+                            <option>Semi Furnished</option>
+                            <option>Fully Furnished</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="section-head-premium owner-head">
+                <div class="section-icon">👤</div>
+                <div>
+                    <h2>Owner Details</h2>
+                    <p>Contact details shown to interested tenants.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+                <div class="premium-grid">
+
+                    <div class="premium-field">
+                        <label>Owner Name</label>
+                        <input id="ownerName" required>
+                    </div>
+
+                    <div class="premium-field">
+                        <label>Owner Phone</label>
+                        <input id="ownerPhone" type="tel" placeholder="10 digit mobile number" required>
+                    </div>
+
+                    <div class="premium-field">
+                        <label>WhatsApp Number</label>
+                        <input id="whatsapp" type="tel" placeholder="Optional">
+                    </div>
+
+                    <div class="premium-field">
+                        <label>Owner Email</label>
+                        <input id="ownerEmail" type="email" required>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="section-head-premium photos-head">
+                <div class="section-icon">📸</div>
+                <div>
+                    <h2>Property Photos</h2>
+                    <p>Take a photo or choose multiple images from your gallery.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+
+                <div class="photo-tools">
+
+                    <button
+                        type="button"
+                        class="photo-tool"
+                        onclick="openCamera()">
+
+                        <span>📷</span>
+                        Take Photo
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="photo-tool"
+                        onclick="openGallery()">
+
+                        <span>🖼️</span>
+                        Choose Gallery
+
+                    </button>
+
+                </div>
+
+                <input
+                    id="cameraInput"
+                    class="hidden-file-input"
+                    type="file"
+                    accept="image/*"
+                    capture="environment">
+
+                <input
+                    id="galleryInput"
+                    class="hidden-file-input"
+                    type="file"
+                    accept="image/*"
+                    multiple>
+
+                <div id="selectedCount" class="selected-count">
+                    No photos selected
+                </div>
+
+                <div id="photoPreview" class="photo-preview-grid"></div>
+
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="section-head-premium map-head">
+                <div class="section-icon">📍</div>
+                <div>
+                    <h2>Exact Property Location</h2>
+                    <p>Use current location or move the marker on the map.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+
+                <div class="location-top">
+
+                    <button
+                        type="button"
+                        class="location-button"
+                        onclick="useMyLocation()">
+
+                        📍 Use My Current Location
+
+                    </button>
+
+                </div>
+
+                <div class="coordinate-grid">
+                    <input id="latitude" placeholder="Latitude" readonly>
+                    <input id="longitude" placeholder="Longitude" readonly>
+                </div>
+
+                <div id="map"></div>
+
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="section-head-premium amenities-head">
+                <div class="section-icon">✨</div>
+                <div>
+                    <h2>Amenities</h2>
+                    <p>Select the facilities available at this property.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+
+                <div class="amenity-grid-premium">
+
+                    <label class="amenity-card">
+                        <input id="wifi" type="checkbox">
+                        📶 Wi-Fi
+                    </label>
+
+                    <label class="amenity-card">
+                        <input id="food" type="checkbox">
+                        🍛 Food
+                    </label>
+
+                    <label class="amenity-card">
+                        <input id="parking" type="checkbox">
+                        🚗 Parking
+                    </label>
+
+                    <label class="amenity-card">
+                        <input id="ac" type="checkbox">
+                        ❄️ AC
+                    </label>
+
+                    <label class="amenity-card">
+                        <input id="water" type="checkbox">
+                        💧 24/7 Water
+                    </label>
+
+                    <label class="amenity-card">
+                        <input id="security" type="checkbox">
+                        🔐 Security
+                    </label>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="section-head-premium description-head">
+                <div class="section-icon">📝</div>
+                <div>
+                    <h2>Description</h2>
+                    <p>Add nearby landmarks, facilities and property rules.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+
+                <div class="premium-field full">
+                    <textarea
+                        id="description"
+                        placeholder="Example: Near college, bus stand, supermarket and hospital...">
+                    </textarea>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="publish-panel">
+
+            <button
+                id="publishBtn"
+                class="publish-btn-premium"
+                type="submit">
+
+                🚀 Publish Property
+
+            </button>
+
+        </div>
+
+    </form>
+
+</main>
+
+<script src="post.js"></script>
+
+<script
+    async
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAfrbLh2rrwYCP5IpmegcY-Rtz1Q5Uih_M&callback=initMap&libraries=marker">
+</script>
+
+</body>
+</html>
