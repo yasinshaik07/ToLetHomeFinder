@@ -1,6 +1,6 @@
 package com.tolet.homefinder.service;
 
-import com.tolet.homefinder.model.Property;
+import com.tolet.model.Property;
 import com.tolet.homefinder.repository.PropertyRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
