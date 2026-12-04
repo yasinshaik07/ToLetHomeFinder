@@ -824,4 +824,6 @@ footer p,
     .footer-copy {
         margin-top: 25px;
     }
+}.fav-btn, .favorite-btn, [onclick*="favorite"], [onclick*="Favorite"] {
+    display: none !important;
 }
