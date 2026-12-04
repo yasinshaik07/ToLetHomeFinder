@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Property Photo & Location</title>
+
+    <!-- Leaflet Map CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .property-image {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: none;
+        }
+
+        #map {
+            width: 100%;
+            max-width: 700px;
+            height: 400px;
+            margin-top: 20px;
+            border-radius: 12px;
+        }
+
+        input,
+        button {
+            margin: 8px 0;
+            padding: 10px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Property Photo & Location</h2>
+
+<!-- Property ID -->
+<input
+    type="number"
+    id="propertyId"
+    placeholder="Property ID"
+>
+
+<br>
+
+<!-- Camera / Gallery -->
+<input
+    type="file"
+    id="propertyCamera"
+    accept="image/*"
+    capture="environment"
+>
+
+<br>
+
+<button onclick="savePropertyMedia()">
+    📸 Save Photo & Location
+</button>
+
+<!-- House Photo -->
+<h3>House Photo</h3>
+
+<img
+    id="propertyImage"
+    class="property-image"
+    alt="Property Photo"
+>
+
+<!-- Map -->
+<h3>📍 Property Location</h3>
+
+<div id="map"></div>
+
+<!-- Leaflet Map JS -->
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+<script src="/js/property-media.js"></script>
+
+</body>
+</html>
