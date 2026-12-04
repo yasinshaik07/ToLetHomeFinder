@@ -1,6 +1,7 @@
 package com.tolet.homefinder.controller;
 
-import com.tolet.homefinder.model.Property;
+import com.tolet.model.Property;
+import com.tolet.homefinder.repository.PropertyImageRepository;
 import com.tolet.homefinder.repository.PropertyRepository;
 import com.tolet.homefinder.service.PropertyService;
 import org.springframework.http.ResponseEntity;
@@ -15,10 +16,14 @@ public class PropertyController {
 
     private final PropertyService propertyService;
     private final PropertyRepository propertyRepository;
+    private final PropertyImageRepository propertyImageRepository;
 
-    public PropertyController(PropertyService propertyService, PropertyRepository propertyRepository) {
+    public PropertyController(PropertyService propertyService,
+                              PropertyRepository propertyRepository,
+                              PropertyImageRepository propertyImageRepository) {
         this.propertyService = propertyService;
         this.propertyRepository = propertyRepository;
+        this.propertyImageRepository = propertyImageRepository;
     }
 
     @GetMapping
@@ -45,6 +50,7 @@ public class PropertyController {
         if (!propertyRepository.existsById(id)) {
             return ResponseEntity.status(404).body(Map.of("message", "Property not found"));
         }
+        propertyImageRepository.deleteByPropertyId(id);
         propertyRepository.deleteById(id);
         return ResponseEntity.ok(Map.of("message", "Property deleted"));
     }
