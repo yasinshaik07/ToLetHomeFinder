@@ -15,15 +15,15 @@ function getFallbackImage(type) {
     return images[type] || images.House;
 }
 
-async function resolveDetailImage(property) {
+async function resolveAllImages(property) {
     try {
         const res = await fetch(`/api/property-images/${property.id}`);
         if (res.ok) {
             const imgs = await res.json();
-            if (imgs && imgs.length > 0 && imgs[0].fileName) return `/uploads/${imgs[0].fileName}`;
+            if (imgs && imgs.length > 0) return imgs.map(i => `/uploads/${i.fileName}`);
         }
     } catch (e) {}
-    return getFallbackImage(property.propertyType);
+    return [getFallbackImage(property.propertyType)];
 }
 
 async function loadProperty() {
@@ -31,11 +31,17 @@ async function loadProperty() {
         const response = await fetch(`/api/properties/${propertyId}`);
         if (!response.ok) throw new Error();
         const property = await response.json();
-        const image = await resolveDetailImage(property);
+        const images = await resolveAllImages(property);
         const fallback = getFallbackImage(property.propertyType);
 
+        const thumbs = images.length > 1
+            ? `<div style="display:flex; gap:10px; padding:12px 28px; background:#f8fafc; overflow-x:auto;">
+                ${images.map(src => `<img src="${src}" onerror="this.src='${fallback}'" onclick="document.getElementById('mainPropImg').src=this.src" style="width:76px; height:60px; object-fit:cover; border-radius:8px; cursor:pointer; border:2px solid #cbd5e1;">`).join("")}
+               </div>` : "";
+
         container.innerHTML = `
-            <img class="details-image" src="${image}" onerror="this.onerror=null;this.src='${fallback}';" alt="${property.title}">
+            <img id="mainPropImg" class="details-image" src="${images[0]}" onerror="this.onerror=null;this.src='${fallback}';" alt="${property.title}">
+            ${thumbs}
             <div class="details-content">
                 <div class="details-title-row">
                     <div>
@@ -58,13 +64,26 @@ async function loadProperty() {
                     <h3>Description</h3>
                     <p style="color:#64748b; line-height:1.7; margin-top:8px;">${property.description || "Verified rental listing."}</p>
                 </div>
-                <div class="contact-buttons" style="margin-top:24px; display:flex; gap:12px;">
+                <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
                     <a class="call-button" href="tel:${property.ownerPhone || ""}">Call Owner</a>
                     <a class="whatsapp-button" target="_blank" href="${getWhatsAppLink(property)}">WhatsApp</a>
+                    <button onclick="deleteListing(${property.id})" style="padding:14px 18px; border-radius:12px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; font-weight:600; cursor:pointer;">Delete Listing</button>
                 </div>
             </div>`;
     } catch {
-        container.innerHTML = "<h2>Property not found.</h2>";
+        container.innerHTML = "<div style='padding:40px; text-align:center;'><h2>Property not found.</h2></div>";
+    }
+}
+
+async function deleteListing(id) {
+    if (!confirm("Delete this property listing?")) return;
+    try {
+        const res = await fetch(`/api/properties/${id}`, { method: "DELETE" });
+        if (!res.ok) throw new Error();
+        alert("Property deleted.");
+        window.location.href = "index.html";
+    } catch {
+        alert("Unable to delete property.");
     }
 }
 
