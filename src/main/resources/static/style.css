@@ -827,3 +827,6 @@ footer p,
 }.fav-btn, .favorite-btn, [onclick*="favorite"], [onclick*="Favorite"] {
     display: none !important;
 }
+.fav-btn, .favorite-btn, [onclick*="favorite"], [onclick*="Favorite"] {
+    display: none !important;
+}
