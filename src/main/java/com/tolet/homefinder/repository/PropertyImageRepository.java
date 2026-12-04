@@ -1,6 +1,6 @@
-package com.tolet.homefinder.repository;
+﻿package com.tolet.homefinder.repository;
 
-import com.tolet.homefinder.model.PropertyImage;
+import com.tolet.model.PropertyImage;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
