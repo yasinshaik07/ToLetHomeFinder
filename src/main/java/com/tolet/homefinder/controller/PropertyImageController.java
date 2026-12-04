@@ -1,6 +1,6 @@
 ﻿package com.tolet.homefinder.controller;
 
-import com.tolet.model.PropertyImage;
+import com.tolet.homefinder.model.PropertyImage;
 import com.tolet.homefinder.repository.PropertyImageRepository;
 import com.tolet.homefinder.service.ImageStorageService;
 
