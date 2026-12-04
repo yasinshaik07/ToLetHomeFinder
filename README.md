@@ -1,33 +1,22 @@
-﻿# ðŸ  ToLetHomeFinder
+﻿# ToLetHomeFinder
 
-A web application for finding rental homes, rooms, PGs and other properties.
+A full-stack web application for finding rental homes, flats, rooms, PGs, and hostels.
 
-## ðŸš€ Features
+## Features
+- Search and filter rental properties by location, type, rent, and tenant preference
+- View detailed property information and contact owners directly
+- User registration, login, and property listing management
+- Save favorite properties for quick comparison
 
-- ðŸ  Find rental properties
-- ðŸ” Search properties
-- ðŸ“‹ View property details
-- ðŸ‘¤ User-friendly interface
-- ðŸ¢ Support for different property types
-
-## ðŸ› ï¸ Technologies Used
-
-- Java
+## Technologies Used
+- Java 21
 - Spring Boot
 - PostgreSQL
-- HTML
-- CSS
-- JavaScript
-- Maven
+- HTML, CSS, JavaScript
+- Maven & Docker
 
-## ðŸ“Œ Project
+## Project Overview
+ToLetHomeFinder is a Java Spring Boot web application developed to simplify the process of finding and listing rental properties.
 
-ToLetHomeFinder is a Java Spring Boot based web application developed to make the process of finding suitable rental properties easier.
-
-## ðŸ‘¨â€ðŸ’» Developer
-
-**Yasin Shaik**
-
-## ðŸ“‚ Project Status
-
-ðŸš§ Academic / Development Project 
+## Developer
+Yasin Shaik
