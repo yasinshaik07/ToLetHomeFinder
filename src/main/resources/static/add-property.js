@@ -1,16 +1,14 @@
-﻿let selectedFiles = [];
+let selectedFiles = [];
 
 document.addEventListener("DOMContentLoaded", () => {
-    const cameraInput = document.getElementById("cameraInput");
-    const galleryInput = document.getElementById("galleryInput");
-    const form = document.getElementById("propertyForm");
-    if (cameraInput) cameraInput.addEventListener("change", (e) => handleFiles(e.target.files));
-    if (galleryInput) galleryInput.addEventListener("change", (e) => handleFiles(e.target.files));
-    if (form) form.addEventListener("submit", submitProperty);
+    const cam = document.getElementById("cameraInput");
+    const gal = document.getElementById("galleryInput");
+    if (cam) cam.addEventListener("change", e => handleFiles(e.target.files));
+    if (gal) gal.addEventListener("change", e => handleFiles(e.target.files));
 });
 
 function handleFiles(files) {
-    for (const file of files) selectedFiles.push(file);
+    for (const f of files) selectedFiles.push(f);
     renderPreview();
 }
 
@@ -34,28 +32,43 @@ function renderPreview() {
     });
 }
 
-async function submitProperty(e) {
-    e.preventDefault();
+async function submitProperty() {
+    const btn = document.getElementById("publishBtn");
+    const title = document.getElementById("title").value.trim();
+    const location = document.getElementById("location").value.trim();
+    const rent = document.getElementById("rent").value;
+    const ownerName = document.getElementById("ownerName").value.trim();
+    const ownerPhone = document.getElementById("ownerPhone").value.trim();
+
+    if (!title || !location || !rent || !ownerName || !ownerPhone) {
+        alert("Please fill all required (*) fields: Title, City/Area, Rent, Owner Name, and Phone.");
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = "Publishing...";
+
     const payload = {
-        title: document.getElementById("title").value.trim(),
+        title,
         propertyType: document.getElementById("propertyType").value,
-        location: document.getElementById("location").value.trim(),
-        rent: Number(document.getElementById("rent").value || 0),
-        deposit: Number(document.getElementById("deposit").value || 0),
+        location,
+        rent: Number(rent),
+        deposit: 0,
         tenantType: document.getElementById("tenantType").value,
         sharingType: document.getElementById("sharingType").value,
-        furnishing: document.getElementById("furnishing").value,
-        ownerName: document.getElementById("ownerName").value.trim(),
-        ownerPhone: document.getElementById("ownerPhone").value.trim(),
-        whatsapp: document.getElementById("whatsapp").value.trim(),
-        status: document.getElementById("status").value,
-        wifi: document.getElementById("wifi").checked,
-        food: document.getElementById("food").checked,
-        parking: document.getElementById("parking").checked,
-        ac: document.getElementById("ac").checked,
-        water: document.getElementById("water").checked,
-        security: document.getElementById("security").checked,
-        description: document.getElementById("description").value.trim()
+        furnishing: "Semi Furnished",
+        ownerName,
+        ownerPhone,
+        whatsapp: ownerPhone,
+        status: "Available",
+        available: true,
+        wifi: true,
+        food: false,
+        parking: true,
+        ac: false,
+        water: true,
+        security: true,
+        description: `${title} available for rent in ${location}. Contact ${ownerName} for details.`
     };
 
     try {
@@ -64,19 +77,20 @@ async function submitProperty(e) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
         });
-        if (!res.ok) throw new Error("Failed to save property");
+        if (!res.ok) throw new Error("Save failed");
         const saved = await res.json();
 
         if (selectedFiles.length > 0 && saved.id) {
-            const formData = new FormData();
-            selectedFiles.forEach(f => formData.append("images", f));
-            await fetch(`/api/property-images/${saved.id}`, { method: "POST", body: formData });
+            const fd = new FormData();
+            selectedFiles.forEach(f => fd.append("images", f));
+            await fetch(`/api/property-images/${saved.id}`, { method: "POST", body: fd });
         }
 
         alert("Property published successfully!");
         window.location.href = "index.html";
     } catch (err) {
-        console.error(err);
         alert("Unable to publish property. Please try again.");
+        btn.disabled = false;
+        btn.innerText = "Publish Property";
     }
 }

@@ -3,24 +3,21 @@ let allProperties = [];
 
 document.addEventListener("DOMContentLoaded", () => {
     loadProperties();
-    updateNavbar();
 });
 
 async function loadProperties() {
     const loading = document.getElementById("loadingState");
     try {
-        const response = await fetch(PROPERTY_API);
-        if (!response.ok) throw new Error("Unable to load");
-        allProperties = await response.json();
-        loading.style.display = "none";
-        renderProperties(allProperties);
-    } catch (error) {
-        console.error(error);
-        loading.innerText = "Unable to load properties.";
+        const res = await fetch(PROPERTY_API);
+        if (!res.ok) throw new Error();
+        allProperties = await res.json();
+        if (loading) loading.style.display = "none";
+    } catch (e) {
+        if (loading) loading.innerText = "Unable to load properties.";
     }
 }
 
-function getPropertyImage(type) {
+function getFallbackImage(type) {
     const images = {
         House: "https://unsplash.com",
         Flat: "https://unsplash.com",
@@ -31,99 +28,80 @@ function getPropertyImage(type) {
     return images[type] || images.House;
 }
 
-function renderProperties(properties) {
+async function resolveCardImage(property) {
+    try {
+        const res = await fetch(`/api/property-images/${property.id}`);
+        if (res.ok) {
+            const imgs = await res.json();
+            if (imgs && imgs.length > 0 && imgs[0].fileName) {
+                return `/uploads/${imgs[0].fileName}`;
+            }
+        }
+    } catch (e) {}
+    return getFallbackImage(property.propertyType);
+}async function renderProperties(list) {
     const container = document.getElementById("propertyContainer");
     const empty = document.getElementById("emptyState");
     container.innerHTML = "";
-
-    if (!properties.length) {
-        empty.style.display = "block";
-        return;
-    }
+    if (!list.length) { empty.style.display = "block"; return; }
     empty.style.display = "none";
 
-    properties.forEach(property => {
+    for (const p of list) {
         const card = document.createElement("article");
         card.className = "property-card";
-        const image = getPropertyImage(property.propertyType);
+        const imgUrl = await resolveCardImage(p);
+        const fallback = getFallbackImage(p.propertyType);
 
         card.innerHTML = `
             <div class="property-image">
-                <img loading="lazy" src="${image}" alt="${property.title}">
-                <span class="type-badge">${property.propertyType || "Property"}</span>
+                <img loading="lazy" src="${imgUrl}" onerror="this.onerror=null;this.src='${fallback}';" alt="${p.title}">
+                <span class="type-badge">${p.propertyType || "Property"}</span>
             </div>
-
             <div class="property-content">
-                <h3>${property.title}</h3>
-                <p class="property-location">Location: ${property.location}</p>
-
+                <h3>${p.title}</h3>
+                <p class="property-location">${p.location}</p>
                 <div class="property-features">
-                    ${property.sharingType ? `<span>${property.sharingType}</span>` : ""}
-                    ${property.furnishing ? `<span>${property.furnishing}</span>` : ""}
-                    ${property.parking ? `<span>Parking</span>` : ""}
-                    ${property.wifi ? `<span>Wi-Fi</span>` : ""}
+                    ${p.sharingType ? `<span>${p.sharingType}</span>` : ""}
+                    ${p.furnishing ? `<span>${p.furnishing}</span>` : ""}
+                    ${p.parking ? `<span>Parking</span>` : ""}
+                    ${p.wifi ? `<span>Wi-Fi</span>` : ""}
                 </div>
-
-                <span class="tenant-tag">${property.tenantType || "Anyone"}</span>
-
+                <span class="tenant-tag">${p.tenantType || "Anyone"}</span>
                 <div class="property-bottom">
                     <div class="property-price">
-                        <strong>Rs. ${Number(property.rent || 0).toLocaleString("en-IN")}</strong>
+                        <strong>Rs. ${Number(p.rent || 0).toLocaleString("en-IN")}</strong>
                         <small>per month</small>
                     </div>
-                    <button class="view-button" onclick="openProperty(${property.id})">View Details</button>
+                    <button class="view-button" onclick="window.location.href='property-details.html?id=${p.id}'">View Details</button>
                 </div>
-            </div>
-        `;
+            </div>`;
         container.appendChild(card);
-    });
+    }
 }
 
-function searchProperties() { const sec = document.getElementById("properties"); if (sec) sec.style.display = "block";
-    const location = document.getElementById("location").value.trim().toLowerCase();
-    const propertyType = document.getElementById("propertyType").value;
-    const tenantType = document.getElementById("tenantType").value;
+function searchProperties() {
+    const sec = document.getElementById("properties");
+    if (sec) sec.style.display = "block";
+    const loc = document.getElementById("location").value.trim().toLowerCase();
+    const type = document.getElementById("propertyType").value;
+    const tenant = document.getElementById("tenantType").value;
     const maxRent = document.getElementById("maxRent").value;
 
-    const result = allProperties.filter(property => {
-        const locationMatch = !location || (property.location || "").toLowerCase().includes(location);
-        const typeMatch = !propertyType || property.propertyType === propertyType;
-        const tenantMatch = !tenantType || property.tenantType === tenantType;
-        const rentMatch = !maxRent || Number(property.rent) <= Number(maxRent);
-        return locationMatch && typeMatch && tenantMatch && rentMatch;
+    const result = allProperties.filter(p => {
+        return (!loc || (p.location || "").toLowerCase().includes(loc)) &&
+               (!type || p.propertyType === type) &&
+               (!tenant || p.tenantType === tenant) &&
+               (!maxRent || Number(p.rent) <= Number(maxRent));
     });
-
     renderProperties(result);
-    document.getElementById("properties").scrollIntoView({ behavior: "smooth" });
+    if (sec) sec.scrollIntoView({ behavior: "smooth" });
 }
 
-function selectCategory(type) {
-    document.getElementById("propertyType").value = type;
-    searchProperties();
-}
-
-function resetFilters() { const sec = document.getElementById("properties"); if (sec) sec.style.display = "none";
+function resetFilters() {
     document.getElementById("location").value = "";
     document.getElementById("propertyType").value = "";
     document.getElementById("tenantType").value = "";
     document.getElementById("maxRent").value = "";
-    renderProperties(allProperties);
-}
-
-function openProperty(id) {
-    window.location.href = `property-details.html?id=${id}`;
-}
-
-function updateNavbar() {
-    const user = JSON.parse(localStorage.getItem("toletUser") || "null");
-    const loginNav = document.getElementById("loginNav");
-    if (user && loginNav) {
-        loginNav.innerText = `Logout (${user.name || "User"})`;
-        loginNav.href = "#";
-        loginNav.onclick = (e) => {
-            e.preventDefault();
-            localStorage.removeItem("toletUser");
-            window.location.reload();
-        };
-    }
+    const sec = document.getElementById("properties");
+    if (sec) sec.style.display = "none";
 }
