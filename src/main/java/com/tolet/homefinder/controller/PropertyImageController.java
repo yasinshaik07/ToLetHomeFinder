@@ -1,4 +1,4 @@
-﻿package com.tolet.homefinder.controller;
+package com.tolet.homefinder.controller;
 
 import com.tolet.homefinder.model.PropertyImage;
 import com.tolet.homefinder.repository.PropertyImageRepository;
