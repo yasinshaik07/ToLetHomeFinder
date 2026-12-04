@@ -1,208 +1,3 @@
-﻿<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>List Property | ToLet Finder</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        body {
-            background: linear-gradient(135deg, #f8fafc, #eef2ff);
-        }
-        .list-page {
-            max-width: 960px;
-            margin: auto;
-            padding: 36px 18px 80px;
-        }
-        .page-banner {
-            padding: 32px;
-            border-radius: 20px;
-            color: white;
-            margin-bottom: 24px;
-            background: linear-gradient(135deg, #4f46e5, #6366f1);
-            box-shadow: 0 18px 40px rgba(79, 70, 229, 0.18);
-        }
-        .page-banner h1 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 8px; }
-        .page-banner p { color: rgba(255, 255, 255, 0.9); }
-        .form-card-new {
-            background: #ffffff;
-            border-radius: 20px;
-            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
-            overflow: hidden;
-        }
-        .form-section { padding: 24px 28px; border-bottom: 1px solid #e2e8f0; }
-        .section-title { font-size: 18px; font-weight: 700; margin-bottom: 18px; color: #0f172a; }
-        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-        .input-group { display: flex; flex-direction: column; gap: 6px; }
-        .full-width { grid-column: 1 / -1; }
-        .input-group label { font-size: 13px; font-weight: 600; color: #334155; }
-        .input-group input, .input-group select, .input-group textarea {
-            width: 100%; border: 1px solid #cbd5e1; border-radius: 10px;
-            padding: 12px 14px; background: #f8fafc; color: #0f172a; outline: none;
-        }
-        .input-group textarea { min-height: 110px; resize: vertical; }
-        .photo-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        .photo-btn {
-            min-height: 90px; border: 2px dashed #a5b4fc; border-radius: 14px;
-            background: #eef2ff; color: #4338ca; font-size: 15px; font-weight: 600; cursor: pointer;
-        }
-        .hidden-input { display: none; }
-        #selectedCount { margin-top: 10px; color: #64748b; font-size: 13px; }
-        #photoPreview { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 14px; }
-        .preview-box { position: relative; border-radius: 12px; overflow: hidden; }
-        .preview-box img { width: 100%; height: 130px; object-fit: cover; display: block; }
-        .remove-image {
-            position: absolute; top: 6px; right: 6px; width: 28px; height: 28px;
-            border: none; border-radius: 50%; background: rgba(15, 23, 42, 0.8); color: white; cursor: pointer;
-        }
-        .amenities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
-        .amenity-item {
-            display: flex; align-items: center; gap: 8px; padding: 10px 14px;
-            border: 1px solid #e2e8f0; border-radius: 10px; font-size: 14px; font-weight: 500;
-        }
-        .publish-wrap { padding: 24px 28px; background: #f8fafc; }
-        .publish-btn {
-            width: 100%; padding: 15px; border: none; border-radius: 12px;
-            background: #4f46e5; color: white; font-size: 16px; font-weight: 600; cursor: pointer;
-        }
-        .publish-btn:hover { background: #4338ca; }
-        @media (max-width: 640px) { .form-grid, .photo-buttons { grid-template-columns: 1fr; } }
-    </style>
-</head>
-<body>
-
-<header class="navbar">
-    <a href="index.html" class="brand">
-        <div class="brand-icon">T</div>
-        <div>
-            <strong>ToLet Finder</strong>
-            <small>Find. Move. Live.</small>
-        </div>
-    </a>
-</header>
-
-<main class="list-page">
-    <div class="page-banner">
-        <h1>List Your Property</h1>
-        <p>Add rental details and property photos to publish your listing.</p>
-    </div>
-
-    <form id="propertyForm" class="form-card-new">
-        <div class="form-section">
-            <div class="section-title">Property Information</div>
-            <div class="form-grid">
-                <div class="input-group">
-                    <label>Property Title</label>
-                    <input type="text" id="title" placeholder="Example: Modern 2 BHK House" required>
-                </div>
-                <div class="input-group">
-                    <label>Property Type</label>
-                    <select id="propertyType" required>
-                        <option value="">Select Type</option>
-                        <option value="House">House</option>
-                        <option value="Flat">Flat</option>
-                        <option value="Room">Room</option>
-                        <option value="PG">PG</option>
-                        <option value="Hostel">Hostel</option>
-                    </select>
-                </div>
-                <div class="input-group">
-                    <label>Location Name</label>
-                    <input type="text" id="location" placeholder="Enter city or area" required>
-                </div>
-                <div class="input-group">
-                    <label>Monthly Rent (Rs.)</label>
-                    <input type="number" id="rent" placeholder="10000" required>
-                </div>
-                <div class="input-group">
-                    <label>Security Deposit (Rs.)</label>
-                    <input type="number" id="deposit" placeholder="20000">
-                </div>
-                <div class="input-group">
-                    <label>Preferred Tenant</label>
-                    <select id="tenantType">
-                        <option value="Anyone">Anyone</option>
-                        <option value="Families">Families</option>
-                        <option value="Students">Students</option>
-                        <option value="Girls">Girls</option>
-                        <option value="Boys">Boys</option>
-                        <option value="Professionals">Professionals</option>
-                    </select>
-                </div>
-                <div class="input-group">
-                    <label>BHK / Sharing Type</label>
-                    <select id="sharingType">
-                        <option value="">Select</option>
-                        <option value="1 BHK">1 BHK</option>
-                        <option value="2 BHK">2 BHK</option>
-                        <option value="3 BHK">3 BHK</option>
-                        <option value="Single Room">Single Room</option>
-                        <option value="2 Sharing">2 Sharing</option>
-                        <option value="3 Sharing">3 Sharing</option>
-                    </select>
-                </div>
-                <div class="input-group">
-                    <label>Furnishing</label>
-                    <select id="furnishing">
-                        <option value="Unfurnished">Unfurnished</option>
-                        <option value="Semi Furnished">Semi Furnished</option>
-                        <option value="Fully Furnished">Fully Furnished</option>
-                    </select>
-                </div>
-            </div>
-        </div>
-
-        <div class="form-section">
-            <div class="section-title">Owner Information</div>
-            <div class="form-grid">
-                <div class="input-group">
-                    <label>Owner Name</label>
-                    <input type="text" id="ownerName" required>
-                </div>
-                <div class="input-group">
-                    <label>Owner Phone</label>
-                    <input type="tel" id="ownerPhone" required>
-                </div>
-                <div class="input-group">
-                    <label>WhatsApp Number</label>
-                    <input type="tel" id="whatsapp">
-                </div>
-                <div class="input-group">
-                    <label>Status</label>
-                    <select id="status">
-                        <option value="Available">Available</option>
-                        <option value="Occupied">Occupied</option>
-                    </select>
-                </div>
-            </div>
-        </div>
-
-        <div class="form-section">
-            <div class="section-title">Property Photos</div>
-            <div class="photo-buttons">
-                <button type="button" class="photo-btn" onclick="document.getElementById('cameraInput').click()">Take Photo</button>
-                <button type="button" class="photo-btn" onclick="document.getElementById('galleryInput').click()">Choose Gallery</button>
-            </div>
-            <input type="file" id="cameraInput" class="hidden-input" accept="image/*" capture="environment">
-            <input type="file" id="galleryInput" class="hidden-input" accept="image/*" multiple>
-            <div id="selectedCount">No photos selected</div>
-            <div id="photoPreview"></div>
-        </div>
-
-        <div class="form-section">
-            <div class="section-title">Amenities</div>
-            <div class="amenities-grid">
-                <label class="amenity-item"><input type="checkbox" id="wifi"> Wi-Fi</label>
-                <label class="amenity-item"><input type="checkbox" id="food"> Food</label>
-                <label class="amenity-item"><input type="checkbox" id="parking"> Parking</label>
-                <label class="amenity-item"><input type="checkbox" id="ac"> AC</label>
-                <label class="amenity-item"><input type="checkbox" id="water"> 24/7 Water</label>
-                <label class="amenity-item"><input type="checkbox" id="security"> Security</label>
-            </div>
-        </div>
-
-        <div class="form-section">
-@'
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -211,51 +6,46 @@
     <title>List Property | ToLet Finder</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        body { background: linear-gradient(135deg, #f8fafc, #eef2ff); }
-        .list-page { max-width: 960px; margin: auto; padding: 36px 18px 80px; }
-        .page-banner { padding: 32px; border-radius: 20px; color: white; margin-bottom: 24px; background: linear-gradient(135deg, #4f46e5, #6366f1); box-shadow: 0 18px 40px rgba(79, 70, 229, 0.18); }
-        .page-banner h1 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 8px; }
-        .page-banner p { color: rgba(255, 255, 255, 0.9); }
-        .form-card-new { background: #ffffff; border-radius: 20px; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08); overflow: hidden; }
+        body { background: #f8fafc; font-family: 'Segoe UI', system-ui, sans-serif; }
+        .list-page { max-width: 880px; margin: auto; padding: 32px 18px 80px; }
+        .page-banner { padding: 28px; border-radius: 18px; color: white; margin-bottom: 24px; background: linear-gradient(135deg, #4f46e5, #6366f1); }
+        .page-banner h1 { font-size: clamp(24px, 4vw, 34px); margin-bottom: 6px; }
+        .form-card-new { background: #ffffff; border-radius: 18px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07); overflow: hidden; }
         .form-section { padding: 24px 28px; border-bottom: 1px solid #e2e8f0; }
-        .section-title { font-size: 18px; font-weight: 700; margin-bottom: 18px; color: #0f172a; }
-        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+        .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; margin-bottom: 16px; color: #0f172a; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
         .input-group { display: flex; flex-direction: column; gap: 6px; }
         .full-width { grid-column: 1 / -1; }
         .input-group label { font-size: 13px; font-weight: 600; color: #334155; }
-        .input-group input, .input-group select, .input-group textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; background: #f8fafc; color: #0f172a; outline: none; }
-        .input-group textarea { min-height: 110px; resize: vertical; }
+        .input-group input, .input-group select, .input-group textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 14px; background: #f8fafc; color: #0f172a; outline: none; }
+        .input-group textarea { min-height: 95px; resize: vertical; }
         .photo-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        .photo-btn { min-height: 90px; border: 2px dashed #a5b4fc; border-radius: 14px; background: #eef2ff; color: #4338ca; font-size: 15px; font-weight: 600; cursor: pointer; }
+        .photo-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 74px; border: 2px dashed #a5b4fc; border-radius: 14px; background: #eef2ff; color: #4338ca; font-size: 15px; font-weight: 600; cursor: pointer; }
         .hidden-input { display: none; }
         #selectedCount { margin-top: 10px; color: #64748b; font-size: 13px; }
-        #photoPreview { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 14px; }
+        #photoPreview { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; margin-top: 12px; }
         .preview-box { position: relative; border-radius: 12px; overflow: hidden; }
-        .preview-box img { width: 100%; height: 130px; object-fit: cover; display: block; }
-        .remove-image { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border: none; border-radius: 50%; background: rgba(15, 23, 42, 0.8); color: white; cursor: pointer; }
-        .amenities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
-        .amenity-item { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 14px; font-weight: 500; }
-        .publish-wrap { padding: 24px 28px; background: #f8fafc; }
-        .publish-btn { width: 100%; padding: 15px; border: none; border-radius: 12px; background: #4f46e5; color: white; font-size: 16px; font-weight: 600; cursor: pointer; }
-        .publish-btn:hover { background: #4338ca; }
+        .preview-box img { width: 100%; height: 110px; object-fit: cover; display: block; }
+        .remove-image { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; border: none; border-radius: 50%; background: rgba(15, 23, 42, 0.8); color: white; cursor: pointer; }
+        .amenities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; }
+        .amenity-item { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 14px; font-weight: 500; }
+        .publish-wrap { padding: 22px 28px; background: #f8fafc; }
+        .publish-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; background: #4f46e5; color: white; font-size: 16px; font-weight: 600; cursor: pointer; }
         @media (max-width: 640px) { .form-grid, .photo-buttons { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
 <header class="navbar">
     <a href="index.html" class="brand">
-        <div class="brand-icon">T</div>
+        <div class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
         <div><strong>ToLet Finder</strong><small>Find. Move. Live.</small></div>
     </a>
 </header>
 <main class="list-page">
-    <div class="page-banner">
-        <h1>List Your Property</h1>
-        <p>Add rental details and property photos to publish your listing.</p>
-    </div>
+    <div class="page-banner"><h1>List Your Property</h1><p>Add rental details and property photos to publish your listing.</p></div>
     <form id="propertyForm" class="form-card-new">
         <div class="form-section">
-            <div class="section-title">Property Information</div>
+            <div class="section-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Property Information</div>
             <div class="form-grid">
                 <div class="input-group"><label>Property Title</label><input type="text" id="title" placeholder="Example: Modern 2 BHK House" required></div>
                 <div class="input-group"><label>Property Type</label><select id="propertyType" required><option value="">Select Type</option><option value="House">House</option><option value="Flat">Flat</option><option value="Room">Room</option><option value="PG">PG</option><option value="Hostel">Hostel</option></select></div>
@@ -266,9 +56,8 @@
                 <div class="input-group"><label>BHK / Sharing Type</label><select id="sharingType"><option value="">Select</option><option value="1 BHK">1 BHK</option><option value="2 BHK">2 BHK</option><option value="3 BHK">3 BHK</option><option value="Single Room">Single Room</option><option value="2 Sharing">2 Sharing</option><option value="3 Sharing">3 Sharing</option></select></div>
                 <div class="input-group"><label>Furnishing</label><select id="furnishing"><option value="Unfurnished">Unfurnished</option><option value="Semi Furnished">Semi Furnished</option><option value="Fully Furnished">Fully Furnished</option></select></div>
             </div>
-        </div>
-        <div class="form-section">
-            <div class="section-title">Owner Information</div>
+        </div>        <div class="form-section">
+            <div class="section-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Owner Information</div>
             <div class="form-grid">
                 <div class="input-group"><label>Owner Name</label><input type="text" id="ownerName" required></div>
                 <div class="input-group"><label>Owner Phone</label><input type="tel" id="ownerPhone" required></div>
@@ -277,10 +66,10 @@
             </div>
         </div>
         <div class="form-section">
-            <div class="section-title">Property Photos</div>
+            <div class="section-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Property Photos</div>
             <div class="photo-buttons">
-                <button type="button" class="photo-btn" onclick="document.getElementById('cameraInput').click()">Take Photo</button>
-                <button type="button" class="photo-btn" onclick="document.getElementById('galleryInput').click()">Choose Gallery</button>
+                <button type="button" class="photo-btn" onclick="document.getElementById('cameraInput').click()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Take Photo</button>
+                <button type="button" class="photo-btn" onclick="document.getElementById('galleryInput').click()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Choose Gallery</button>
             </div>
             <input type="file" id="cameraInput" class="hidden-input" accept="image/*" capture="environment">
             <input type="file" id="galleryInput" class="hidden-input" accept="image/*" multiple>
@@ -288,7 +77,7 @@
             <div id="photoPreview"></div>
         </div>
         <div class="form-section">
-            <div class="section-title">Amenities</div>
+            <div class="section-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Amenities</div>
             <div class="amenities-grid">
                 <label class="amenity-item"><input type="checkbox" id="wifi"> Wi-Fi</label>
                 <label class="amenity-item"><input type="checkbox" id="food"> Food</label>
@@ -299,7 +88,7 @@
             </div>
         </div>
         <div class="form-section">
-            <div class="section-title">Description</div>
+            <div class="section-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>Description</div>
             <div class="input-group full-width"><textarea id="description" placeholder="Nearby college, bus stand, facilities and property rules..."></textarea></div>
         </div>
         <div class="publish-wrap"><button type="submit" class="publish-btn">Publish Property</button></div>
