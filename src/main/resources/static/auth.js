@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 localStorage.setItem("toletUser", JSON.stringify(data));
                 alert("Login successful!");
-                window.location.href = "add-property.html";
+                window.location.href = "owner.html";
             } catch (err) {
                 alert(err.message || "Login failed. Please check your email and password.");
                 btn.disabled = false;
