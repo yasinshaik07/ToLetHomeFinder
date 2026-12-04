@@ -73,7 +73,7 @@
         </div>
     </div>
 </section>
-<section id="properties" class="properties-section">
+<section id="properties" class="properties-section" style="display:none;">
     <div class="section-heading">
         <div><span class="section-label">AVAILABLE LISTINGS</span><h2>Explore Rental Properties</h2></div>
         <button class="outline-btn" onclick="resetFilters()">Clear Filters</button>
@@ -87,8 +87,8 @@
 <script>
     function toggleDrawer() { document.getElementById('drawerMenu').classList.toggle('open'); }
     function toggleSub(id) { document.querySelectorAll('.sub-topics').forEach(el => { if (el.id !== id) el.classList.remove('open'); }); document.getElementById(id).classList.toggle('open'); }
-    function filterByType(type) { document.getElementById('drawerMenu').classList.remove('open'); document.getElementById('propertyType').value = type; searchProperties(); }
-    function filterByTenant(tenant) { document.getElementById('drawerMenu').classList.remove('open'); document.getElementById('tenantType').value = tenant; searchProperties(); }
+    function filterByType(type) { document.getElementById("properties").style.display = "block"; document.getElementById('drawerMenu').classList.remove('open'); document.getElementById('propertyType').value = type; searchProperties(); }
+    function filterByTenant(tenant) { document.getElementById("properties").style.display = "block"; document.getElementById('drawerMenu').classList.remove('open'); document.getElementById('tenantType').value = tenant; searchProperties(); }
     document.addEventListener('click', function(e) { const menu = document.getElementById('drawerMenu'); const btn = document.querySelector('.menu-trigger'); if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) menu.classList.remove('open'); });
 </script>
 </body>

@@ -1,4 +1,4 @@
-﻿const PROPERTY_API = "/api/properties";
+const PROPERTY_API = "/api/properties";
 let allProperties = [];
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -79,7 +79,7 @@ function renderProperties(properties) {
     });
 }
 
-function searchProperties() {
+function searchProperties() { const sec = document.getElementById("properties"); if (sec) sec.style.display = "block";
     const location = document.getElementById("location").value.trim().toLowerCase();
     const propertyType = document.getElementById("propertyType").value;
     const tenantType = document.getElementById("tenantType").value;
@@ -102,7 +102,7 @@ function selectCategory(type) {
     searchProperties();
 }
 
-function resetFilters() {
+function resetFilters() { const sec = document.getElementById("properties"); if (sec) sec.style.display = "none";
     document.getElementById("location").value = "";
     document.getElementById("propertyType").value = "";
     document.getElementById("tenantType").value = "";
