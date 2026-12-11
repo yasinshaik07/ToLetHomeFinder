@@ -1,4 +1,4 @@
-﻿package com.tolet.homefinder.service;
+package com.tolet.homefinder.service;
 
 import com.tolet.model.Property;
 import com.tolet.homefinder.repository.PropertyRepository;

@@ -1,4 +1,4 @@
-﻿package com.tolet.homefinder;
+package com.tolet.homefinder;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

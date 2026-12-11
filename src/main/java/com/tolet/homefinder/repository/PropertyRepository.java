@@ -1,4 +1,4 @@
-﻿package com.tolet.homefinder.repository;
+package com.tolet.homefinder.repository;
 
 import com.tolet.model.Property;
 import org.springframework.data.jpa.repository.JpaRepository;
