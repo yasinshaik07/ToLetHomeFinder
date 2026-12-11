@@ -1,4 +1,4 @@
-package com.tolet.homefinder.service;
+﻿package com.tolet.homefinder.service;
 
 import com.tolet.model.Property;
 import com.tolet.homefinder.repository.PropertyRepository;
@@ -32,4 +32,9 @@ public class PropertyService {
         property.setAvailable("Available".equalsIgnoreCase(property.getStatus()));
         return propertyRepository.save(property);
     }
+
+    public java.util.List<com.tolet.model.Property> getOwnerProperties(String ownerEmail) { return propertyRepository.findByOwnerEmail(ownerEmail); }
+
+    public void deleteProperty(Long id) { propertyRepository.deleteById(id); }
 }
+

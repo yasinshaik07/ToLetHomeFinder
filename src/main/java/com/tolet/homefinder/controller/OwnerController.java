@@ -1,6 +1,6 @@
-package com.tolet.homefinder.controller;
+﻿package com.tolet.homefinder.controller;
 
-import com.tolet.homefinder.model.Property;
+import com.tolet.model.Property;
 import com.tolet.homefinder.service.PropertyService;
 
 import org.springframework.http.ResponseEntity;

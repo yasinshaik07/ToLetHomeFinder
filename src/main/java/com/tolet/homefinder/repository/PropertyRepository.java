@@ -1,4 +1,4 @@
-package com.tolet.homefinder.repository;
+﻿package com.tolet.homefinder.repository;
 
 import com.tolet.model.Property;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -10,4 +10,7 @@ import java.util.List;
 public interface PropertyRepository extends JpaRepository<Property, Long> {
     List<Property> findByPropertyTypeIgnoreCase(String propertyType);
     List<Property> findByLocationContainingIgnoreCase(String location);
+
+    java.util.List<com.tolet.model.Property> findByOwnerEmail(String ownerEmail);
 }
+
